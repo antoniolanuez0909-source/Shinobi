@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINOBI TATTOO & PIERCING | ARDEN, NC</title>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            background-attachment: fixed;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Baskerville', 'Cochin', serif;
+            text-align: center;
+            animation: fadeIn 1.2s ease-out;
+            scroll-behavior: smooth;
+        }
+
+        /* MENÚ DE NAVEGACIÓN */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .lang-switcher {
+            margin-left: 20px;
+            display: flex;
+            gap: 10px;
+            border-left: 1px solid #333;
+            padding-left: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #555;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        header { padding: 60px 20px 20px 20px; }
+        
+        .brand-logo {
+            max-width: 320px; 
+            height: auto;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .brand-name { 
+            font-size: clamp(16px, 4vw, 26px); 
+            margin: 0; 
+            letter-spacing: 10px; 
+            text-transform: uppercase; 
+            font-weight: normal; 
+            color: #fff;
+        }
+
+        .studio-name { font-size: 14px; letter-spacing: 5px; color: #888; margin-top: 5px; text-transform: uppercase; }
+        
+        .address-badge { 
+            display: inline-block; 
+            border: 1px solid #444; 
+            background: rgba(255,255,255,0.03);
+            padding: 15px 30px; 
+            font-size: 11px; 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            color: #aaa; 
+            margin-top: 25px; 
+            line-height: 1.8;
+        }
+
+        .profile-container {
+            margin: 30px auto;
+            max-width: 450px;
+            padding: 0 20px;
+        }
+        .profile-pic {
+            width: 100%;
+            height: auto;
+            border: 1px solid #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .content { padding: 20px; max-width: 1100px; margin: auto; }
+        .bio-text { font-size: 18px; line-height: 1.9; color: #bbb; max-width: 600px; margin: 20px auto 60px auto; font-style: italic; }
+        
+        .section-title { 
+            font-size: 18px; 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+            margin: 80px 0 40px 0; 
+            color: #555; 
+            border-top: 1px solid #222; 
+            padding-top: 60px; 
+        }
+
+        .portfolio-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 15px; 
+            margin-bottom: 40px;
+        }
+        .work-item { 
+            background: #111; 
+            border: 1px solid #222; 
+            height: 400px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .work-item img:hover { transform: scale(1.08); }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .info-card { 
+            background: rgba(20,20,20,0.8); 
+            border: 1px solid #333; 
+            padding: 40px 20px; 
+            text-align: left; 
+            backdrop-filter: blur(5px);
+        }
+        .info-card h4 { margin-top: 0; letter-spacing: 3px; color: #fff; text-transform: uppercase; font-size: 16px; border-bottom: 1px solid #444; padding-bottom: 10px; }
+        .info-card ul { list-style: none; padding: 0; color: #aaa; line-height: 2; font-size: 15px; }
+        .info-card ul li:before { content: "— "; color: #666; }
+
+        .contact-section { padding: 100px 20px; background-color: rgba(5,5,5,0.9); border-top: 1px solid #222; }
+        .contact-links { margin-bottom: 40px; }
+        .contact-label {
+            display: block; 
+            color: #555; 
+            font-size: 10px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            margin-top: 25px;
+            margin-bottom: 5px;
+        }
+        .contact-links a { display: block; color: #999; text-decoration: none; font-size: 18px; margin: 5px 0; letter-spacing: 2px; transition: 0.3s; }
+        .contact-links a:hover { color: #fff; }
+
+        .btn { display: inline-block; text-decoration: none; padding: 20px 40px; transition: 0.3s; margin: 10px; font-weight: bold; width: 280px; letter-spacing: 2px; text-align: center; border: none; cursor: pointer; }
+        .whatsapp-btn { background-color: #fff; color: #000; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .whatsapp-btn:hover { background-color: #25D366; color: #fff; transform: translateY(-3px); }
+
+        footer { padding: 60px 20px; color: #444; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#portfolio-tattoos" data-key="nav-portfolio">Portfolio</a>
+        <a href="#booking" data-key="nav-booking">Booking</a>
+        <a href="#contact" data-key="nav-contact">Contact</a>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="setLanguage('es')">ES</button>
+        </div>
+    </nav>
+
+    <header>
+        <img src="https://i.postimg.cc/yY1w73Yx/8aed3a10-a49f-4015-aff0-0b41dfa33f6c-20260216-143919-0000.png" alt="SHINOBI TATTOO" class="brand-logo">
+        <h1 class="brand-name" data-key="brand-tag">TATTOO & PIERCING</h1>
+        <div class="studio-name" data-key="studio-name">Professional Artist</div>
+        
+        <div class="address-badge">
+            2712 Hendersonville Rd.<br>
+            Arden, NC
+        </div>
+        
+        <div class="profile-container">
+            <img src="https://i.postimg.cc/gcqWYDYP/IMG-20230728-001311-313.jpg" alt="Brian Mena" class="profile-pic">
+        </div>
+    </header>
+
+    <div class="content">
+        <p class="bio-text" data-key="bio">
+            Compromiso con la excelencia técnica y la seguridad. Tatuajes exclusivos y servicios de perforación profesional en un entorno de primer nivel.
+        </p>
+
+        <h3 id="portfolio-tattoos" class="section-title" data-key="title-tattoos">Tattoo Portfolio</h3>
+        <div class="portfolio-grid">
+            <div class="work-item"><img src="https://i.postimg.cc/Hx4q3YxP/Tatuaje1.jpg" alt="Tattoo 1"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/8kr7wxB9/20250303-183914.jpg" alt="Tattoo 2"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/Cxwdh5Ty/Beauty-Plus-20251107104407996-save.jpg" alt="Tattoo 5"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/HLsJ2xB7/Beauty-Plus-20251116125209828-save.jpg" alt="Tattoo 6"></div>
+        </div>
+
+        <h3 id="portfolio-piercings" class="section-title" data-key="title-piercings-portfolio">Piercing Portfolio</h3>
+        <div class="portfolio-grid">
+            <div class="work-item"><img src="https://i.postimg.cc/zDgc5S1c/20250919-185956.jpg" alt="Piercing 1"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/GhnSp8Lw/20251114-184055.jpg" alt="Piercing 2"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/PfwRhzjf/20251226-145248.jpg" alt="Piercing 3"></div>
+            <div class="work-item"><img src="https://i.postimg.cc/wvS4L3hK/20260117-141438.jpg" alt="Piercing 4"></div>
+        </div>
+
+        <h3 id="booking" class="section-title" data-key="title-booking">Booking Info</h3>
+        
+        <div class="booking-container">
+            <div class="info-card">
+                <h4 data-key="book-tattoos">Tattoos</h4>
+                <ul>
+                    <li data-key="book-1">Send reference or design idea via WhatsApp/IG</li>
+                    <li data-key="book-2">Indicate size and body placement</li>
+                    <li data-key="book-3">Consultations do not require an appointment</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4 data-key="book-piercings">Piercings</h4>
+                <ul>
+                    <li data-key="book-p1">Walk-ins welcome for basic piercings</li>
+                    <li data-key="book-p2">High-quality, sterile jewelry used</li>
+                    <li data-key="book-p3">Aftercare instructions provided</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="contact-section">
+        <h3 style="letter-spacing: 8px; color: #555; text-transform: uppercase; margin-bottom: 50px;" data-key="contact-title">Get in Touch</h3>
+        <div class="contact-links">
+            <span class="contact-label">WhatsApp</span>
+            <a href="tel:17868991267">+1 (786) 899-1267</a>
+            <span class="contact-label">Instagram</span>
+            <a href="https://instagram.com/tattoo_shinobi" target="_blank">@tattoo_shinobi</a>
+        </div>
+        <a href="https://wa.me/17868991267" class="btn whatsapp-btn" data-key="whatsapp-btn">MESSAGE ON WHATSAPP</a>
+    </div>
+
+    <footer>
+        ©️ 2026 SHINOBI TATTOO & PIERCING | 2712 HENDERSONVILLE RD, ARDEN, NC 28704
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                "nav-portfolio": "Portfolio",
+                "nav-booking": "Booking",
+                "nav-contact": "Contact",
+                "studio-name": "Professional Artist",
+                "brand-tag": "TATTOO & PIERCING",
+                "bio": "Commitment to technical excellence and safety. Exclusive tattoos and professional piercing services in a premier environment.",
+                "title-tattoos": "Tattoo Portfolio",
+                "title-piercings-portfolio": "Piercing Portfolio",
+                "title-booking": "Booking Info",
+                "book-tattoos": "Tattoos",
+                "book-1": "Send reference or design idea via WhatsApp/IG",
+                "book-2": "Indicate size and body placement",
+                "book-3": "Consultations do not require an appointment",
+                "book-piercings": "Piercings",
+                "book-p1": "Walk-ins welcome for basic piercings",
+                "book-p2": "High-quality, sterile jewelry used",
+                "book-p3": "Aftercare instructions provided",
+                "contact-title": "Get in Touch",
+                "whatsapp-btn": "MESSAGE ON WHATSAPP"
+            },
+            es: {
+                "nav-portfolio": "Portafolio",
+                "nav-booking": "Citas",
+                "nav-contact": "Contacto",
+                "studio-name": "Artista Profesional",
+                "brand-tag": "TATTOO & PIERCING",
+                "bio": "Compromiso con la excelencia técnica y la seguridad. Tatuajes exclusivos y servicios de perforación profesional en un entorno de primer nivel.",
+                "title-tattoos": "Portafolio de Tatuajes",
+                "title-piercings-portfolio": "Portafolio de Piercings",
+                "title-booking": "Información de Citas",
+                "book-tattoos": "Tatuajes",
+                "book-1": "Envía tu idea o referencia por WhatsApp o IG",
+                "book-2": "Indica el tamaño y la zona del cuerpo",
+                "book-3": "Las consultas no requieren cita previa",
+                "book-piercings": "Piercings",
+                "book-p1": "Walk-ins bienvenidos para piercings básicos",
+                "book-p2": "Se utiliza joyería estéril de alta calidad",
+                "book-p3": "Se entregan instrucciones de cuidado posterior",
+                "contact-title": "Contacto",
+                "whatsapp-btn": "MENSAJE POR WHATSAPP"
+            }
+        };
+
+        function setLanguage(lang) {
+            localStorage.setItem('preferredLang', lang);
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.innerText = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase() === lang) btn.classList.add('active');
+            });
+            document.documentElement.lang = lang;
+        }
+
+        window.onload = () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            setLanguage(savedLang);
+        };
+    </script>
+</body>
+</html>
